@@ -1,0 +1,9 @@
+*.pem
+*.key
+*.ppk
+.aws/
+.ssh/
+.env*
+*.bak
+*.log
+credentials
