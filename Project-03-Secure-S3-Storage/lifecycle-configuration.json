@@ -1,0 +1,61 @@
+{
+  "Rules": [
+    {
+      "ID": "Finance-Transition-To-Standard-IA",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "finance/"
+      },
+      "Transitions": [
+        {
+          "Days": 30,
+          "StorageClass": "STANDARD_IA"
+        }
+      ]
+    },
+    {
+      "ID": "Backup-Archive-To-Glacier",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "backups/"
+      },
+      "Transitions": [
+        {
+          "Days": 90,
+          "StorageClass": "GLACIER"
+        }
+      ]
+    },
+    {
+      "ID": "Cleanup-Old-Test-Versions",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "lifecycle-tests/"
+      },
+      "NoncurrentVersionExpiration": {
+        "NoncurrentDays": 90,
+        "NewerNoncurrentVersions": 3
+      }
+    },
+    {
+      "ID": "Cleanup-Expired-Delete-Markers",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "lifecycle-tests/"
+      },
+      "Expiration": {
+        "ExpiredObjectDeleteMarker": true
+      }
+    },
+    {
+      "ID": "Abort-Incomplete-Multipart-Uploads",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": ""
+      },
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 7
+      }
+    }
+  ]
+}
